@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('bg.jpg') no-repeat center center/cover;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+/* Heading */
+h1 {
+  font-size: 48px;
+  color: #5f84a2;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+/* Photo Frame */
+.frame {
+  margin-top: 20px;
+}
+
+.frame img {
+  width: 270px;
+  border-radius: 25px;
+  padding: 8px;
+  background: #e6f0fa;
+  box-shadow: 0 0 25px rgba(0,0,0,0.15);
+}
+
+/* Upload buttons */
+input {
+  margin-top: 10px;
+}
+
+/* Text styling */
+.text {
+  width: 80%;
+  margin: auto;
+  margin-top: 25px;
+  font-size: 17px;
+  color: #2d3e50;
+  line-height: 1.8;
+}
+
+/* Heart button */
+.heart {
+  margin-top: 25px;
+  width: 120px;
+  height: 110px;
+  background: linear-gradient(#a7c7e7, #6fa8dc);
+  clip-path: path("M60 100 C20 60, 0 30, 30 10 C50 -5, 80 10, 60 40 C80 10,110 -5,130 10 C160 30,140 60,100 100 Z");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Video */
+video {
+  margin-top: 20px;
+  width: 320px;
+  border-radius: 20px;
+  display: none;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday</h1>
+
+<div class="frame">
+  <img id="photoPreview" src="photo.jpg">
+  <br>
+  <input type="file" accept="image/*" onchange="loadPhoto(event)">
+</div>
+
+<div class="text">
+Happiest Birthday To The Most Precious Person In My Life💗 ....  
+You are my everything and I'm so lucky to have you in my Life 🧿.....  
+Thank you for being My Partner , My Best Friend ,  
+My Safest Place and My Greatest Joy 🥂.....  
+May this birthday be filled with all the happiness you bring into my world every day🎀.....  
+You will always gonna be my kuchi puchi puuu🍑🫧...  
+I love youu Zee ❤️
+</div>
+
+<div class="heart" onclick="showVideo()">Tap Here</div>
+
+<input type="file" accept="video/*" onchange="loadVideo(event)">
+
+<video id="video" controls></video>
+
+</div>
+
+<script>
+function loadPhoto(event) {
+  const img = document.getElementById("photoPreview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function loadVideo(event) {
+  const video = document.getElementById("video");
+  video.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function showVideo() {
+  document.getElementById("video").style.display = "block";
+}
+</script>
+
+</body>
+</html>
